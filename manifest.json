@@ -1,0 +1,13 @@
+{
+  "format": "openssl enc -aes-256-cbc -salt -pbkdf2 -iter 600000, base64 text parts",
+  "archive": "project.tar.gz (full source tree under work/, excluding node_modules, dist, package-lock.json, .debug)",
+  "part_count": 105,
+  "part_bytes_max": 28500,
+  "encrypted_bytes": 2201264,
+  "archive_bytes": 2201236,
+  "encrypted_sha256": "8bf819d2d15ab4ad2f4fd2d7c2c8b5cdcade8a601d39b81d5f84d5874d78af1e",
+  "archive_sha256": "21b810e76a832e7e39185a2d062e7b0536bed4841721d74c0f31bc1d7ddd3157",
+  "reassemble": "cat part001.txt part002.txt ... > blob.b64 && base64 -d blob.b64 > project.tar.gz.enc",
+  "decrypt": "openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in project.tar.gz.enc -out project.tar.gz -pass pass:<PASSWORD>",
+  "extract": "tar -xzf project.tar.gz"
+}
